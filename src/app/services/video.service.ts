@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Video } from '../models/video.model';
@@ -9,6 +9,7 @@ import { Video } from '../models/video.model';
 })
 export class VideoService {
   private readonly apiUrl = environment.apiUrl;
+  private readonly http = inject(HttpClient);
 
   getVideos(): Observable<Video[]> {
     return this.http.get<Video[]>(`${this.apiUrl}/api/videos/`);

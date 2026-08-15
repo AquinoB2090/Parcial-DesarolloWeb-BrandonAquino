@@ -1,0 +1,102 @@
+.video-card {
+  background: #ffffff;
+  border: 1px solid #dde5ef;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(16, 24, 40, 0.06);
+  display: grid;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.poster-link {
+  aspect-ratio: 16 / 9;
+  background: #182230;
+  display: block;
+  position: relative;
+}
+
+img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.duration {
+  background: rgba(16, 24, 40, 0.86);
+  border-radius: 4px;
+  bottom: 10px;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 5px 7px;
+  position: absolute;
+  right: 10px;
+}
+
+.content {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.meta,
+.card-actions {
+  align-items: center;
+  color: #667085;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.meta span:first-child {
+  color: #0f766e;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 1.05rem;
+  line-height: 1.35;
+  margin: 0;
+}
+
+h2 a {
+  color: #101828;
+  text-decoration: none;
+}
+
+p {
+  color: #475467;
+  display: -webkit-box;
+  line-height: 1.55;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+button {
+  background: #ecfdf3;
+  border: 1px solid #a6f4c5;
+  border-radius: 6px;
+  color: #0f766e;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  padding: 8px 10px;
+}
+
+button.liked {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+button:disabled {
+  background: #f2f4f7;
+  border-color: #dde5ef;
+  color: #98a2b3;
+  cursor: not-allowed;
+}

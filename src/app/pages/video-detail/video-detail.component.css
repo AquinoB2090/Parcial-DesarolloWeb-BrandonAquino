@@ -1,0 +1,147 @@
+.back-link {
+  color: #0f766e;
+  display: inline-block;
+  font-weight: 800;
+  margin-bottom: 16px;
+  text-decoration: none;
+}
+
+.detail-layout {
+  align-items: start;
+  display: grid;
+  gap: 22px;
+  grid-template-columns: minmax(0, 1fr) 340px;
+}
+
+.player-panel,
+.comments-panel,
+.state-panel {
+  background: #ffffff;
+  border: 1px solid #dde5ef;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+video {
+  aspect-ratio: 16 / 9;
+  background: #101828;
+  display: block;
+  width: 100%;
+}
+
+.video-copy {
+  display: grid;
+  gap: 14px;
+  padding: 22px;
+}
+
+.eyebrow {
+  color: #0f766e;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  color: #101828;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.08;
+}
+
+.video-copy p {
+  color: #475467;
+  line-height: 1.65;
+}
+
+.actions {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  background: #ecfdf3;
+  border: 1px solid #a6f4c5;
+  border-radius: 6px;
+  color: #0f766e;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  padding: 10px 12px;
+}
+
+button.liked {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #ffffff;
+}
+
+button:disabled {
+  background: #f2f4f7;
+  border-color: #dde5ef;
+  color: #98a2b3;
+  cursor: not-allowed;
+}
+
+.comments-panel {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+}
+
+.login-note,
+.empty {
+  color: #667085;
+  line-height: 1.5;
+}
+
+.comments-list {
+  display: grid;
+  gap: 12px;
+}
+
+.comment {
+  border-top: 1px solid #eaecf0;
+  display: grid;
+  gap: 4px;
+  padding-top: 12px;
+}
+
+.comment strong {
+  color: #101828;
+}
+
+.comment span {
+  color: #98a2b3;
+  font-size: 0.82rem;
+}
+
+.comment p {
+  color: #475467;
+  line-height: 1.5;
+}
+
+.state-panel {
+  color: #475467;
+  padding: 28px;
+  text-align: center;
+}
+
+.state-panel.error {
+  background: #fef3f2;
+  color: #b42318;
+}
+
+@media (max-width: 900px) {
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
@@ -10,6 +10,10 @@ import { AuthService } from '../../services/auth.service';
   styleUrl: './register.component.css'
 })
 export class RegisterComponent {
+  private readonly formBuilder = inject(FormBuilder);
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+
   isSubmitting = false;
   errorMessage = '';
   successMessage = '';
@@ -20,12 +24,6 @@ export class RegisterComponent {
     correo: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.pattern(/^\d+$/), Validators.minLength(4)]]
   });
-
-  constructor(
-    private readonly formBuilder: FormBuilder,
-    private readonly authService: AuthService,
-    private readonly router: Router
-  ) {}
 
   submit(): void {
     this.registerForm.markAllAsTouched();

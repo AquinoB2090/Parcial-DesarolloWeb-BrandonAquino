@@ -1,0 +1,47 @@
+@if (isLoading) {
+  <section class="state-panel">Cargando video...</section>
+} @else if (errorMessage) {
+  <section class="state-panel error">{{ errorMessage }}</section>
+} @else if (video) {
+  <a class="back-link" routerLink="/">Volver al catalogo</a>
+
+  <section class="detail-layout">
+    <article class="player-panel">
+      <video controls [poster]="video.poster" [src]="video.urlVideo"></video>
+
+      <div class="video-copy">
+        <p class="eyebrow">{{ video.categoria }} · {{ video.duracion }}</p>
+        <h1>{{ video.titulo }}</h1>
+        <p>{{ video.descripcion }}</p>
+
+        <div class="actions">
+          <button type="button" [disabled]="!authService.isLoggedIn()" [class.liked]="isLiked()" (click)="likeVideo()">
+            {{ isLiked() ? 'Te gusta' : 'Me gusta' }}
+          </button>
+          <span>{{ video.likes }} likes</span>
+        </div>
+      </div>
+    </article>
+
+    <aside class="comments-panel">
+      <h2>Comentarios</h2>
+      @if (!authService.isLoggedIn()) {
+        <p class="login-note">Inicia sesion para participar con likes y comentarios.</p>
+      }
+
+      @if (flattenComments(video.comentarios).length === 0) {
+        <p class="empty">Este video todavia no tiene comentarios.</p>
+      } @else {
+        <div class="comments-list">
+          @for (comment of flattenComments(video.comentarios); track comment.id) {
+            <article class="comment">
+              <strong>{{ comment.estudiante }}</strong>
+              <span>{{ comment.fecha }}</span>
+              <p>{{ comment.texto }}</p>
+            </article>
+          }
+        </div>
+      }
+    </aside>
+  </section>
+}

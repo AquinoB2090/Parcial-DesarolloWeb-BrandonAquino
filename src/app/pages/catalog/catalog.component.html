@@ -1,0 +1,67 @@
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Catalogo educativo</p>
+    <h1>Aprende con videos organizados para avanzar sin perder tiempo.</h1>
+    <p class="intro">
+      Explora recursos por categoria, encuentra temas al instante y guarda tu participacion con likes y comentarios al iniciar sesion.
+    </p>
+    <div class="hero-actions">
+      @if (!authService.isLoggedIn()) {
+        <a class="primary-action" routerLink="/login">Iniciar sesion</a>
+        <a class="secondary-action" routerLink="/registro">Crear cuenta</a>
+      } @else {
+        <span class="session-pill">Sesion activa: {{ authService.getCurrentUser()?.nombre }}</span>
+      }
+    </div>
+  </div>
+
+  <div class="hero-panel" aria-label="Resumen del catalogo">
+    <div>
+      <strong>{{ videos.length }}</strong>
+      <span>videos</span>
+    </div>
+    <div>
+      <strong>{{ categories.length }}</strong>
+      <span>categorias</span>
+    </div>
+    <div>
+      <strong>{{ totalLikes() }}</strong>
+      <span>likes</span>
+    </div>
+  </div>
+</section>
+
+<section class="toolbar" aria-label="Filtros del catalogo">
+  <label class="search-box">
+    <span>Buscar</span>
+    <input type="search" [(ngModel)]="searchTerm" placeholder="Titulo, descripcion o categoria">
+  </label>
+
+  <div class="category-list" aria-label="Categorias">
+    <button type="button" [class.active]="selectedCategory === 'Todas'" (click)="selectCategory('Todas')">
+      Todas
+    </button>
+    @for (category of categories; track category) {
+      <button type="button" [class.active]="selectedCategory === category" (click)="selectCategory(category)">
+        {{ category }}
+      </button>
+    }
+  </div>
+</section>
+
+@if (isLoading) {
+  <section class="state-panel">Cargando videos...</section>
+} @else if (errorMessage) {
+  <section class="state-panel error">{{ errorMessage }}</section>
+} @else if (filteredVideos().length === 0) {
+  <section class="state-panel">No hay videos que coincidan con tu busqueda.</section>
+} @else {
+  <section class="video-grid" aria-label="Videos disponibles">
+    @for (video of filteredVideos(); track video.id) {
+      <app-video-card
+        [video]="video"
+        [currentCarne]="authService.getCarne()"
+        (liked)="likeVideo(video)" />
+    }
+  </section>
+}

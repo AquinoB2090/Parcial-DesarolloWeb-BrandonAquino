@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
@@ -10,6 +10,10 @@ import { AuthService } from '../../services/auth.service';
   styleUrl: './login.component.css'
 })
 export class LoginComponent {
+  private readonly formBuilder = inject(FormBuilder);
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+
   isSubmitting = false;
   errorMessage = '';
 
@@ -17,12 +21,6 @@ export class LoginComponent {
     usuario: ['', [Validators.required]],
     password: ['', [Validators.required]]
   });
-
-  constructor(
-    private readonly formBuilder: FormBuilder,
-    private readonly authService: AuthService,
-    private readonly router: Router
-  ) {}
 
   submit(): void {
     this.loginForm.markAllAsTouched();
@@ -37,7 +35,7 @@ export class LoginComponent {
     this.authService.login(this.loginForm.getRawValue()).subscribe({
       next: () => {
         this.isSubmitting = false;
-        this.router.navigate(['/videos']);
+        this.router.navigate(['/']);
       },
       error: (error) => {
         this.errorMessage = error?.error?.mensaje ?? 'Credenciales invalidas. Revisa tu carne/correo y PIN.';

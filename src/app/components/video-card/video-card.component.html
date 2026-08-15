@@ -1,0 +1,25 @@
+<article class="video-card">
+  <a class="poster-link" [routerLink]="['/videos', video.id]" [attr.aria-label]="'Ver ' + video.titulo">
+    <img [src]="video.poster" [alt]="video.titulo" loading="lazy">
+    <span class="duration">{{ video.duracion }}</span>
+  </a>
+
+  <div class="content">
+    <div class="meta">
+      <span>{{ video.categoria }}</span>
+      <span>{{ video.comentarios.length }} comentarios</span>
+    </div>
+
+    <h2>
+      <a [routerLink]="['/videos', video.id]">{{ video.titulo }}</a>
+    </h2>
+    <p>{{ video.descripcion }}</p>
+
+    <div class="card-actions">
+      <button type="button" [disabled]="!currentCarne" [class.liked]="isLiked()" (click)="onLike($event)">
+        {{ isLiked() ? 'Te gusta' : 'Me gusta' }}
+      </button>
+      <span>{{ video.likes }} likes</span>
+    </div>
+  </div>
+</article>
