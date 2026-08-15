@@ -1,0 +1,60 @@
+<section class="auth-panel">
+  <div>
+    <p class="eyebrow">Serie I</p>
+    <h1>Registro de estudiante</h1>
+    <p class="intro">Crea una cuenta para habilitar likes, comentarios y respuestas en los videos educativos.</p>
+  </div>
+
+  <form [formGroup]="registerForm" (ngSubmit)="submit()" novalidate>
+    <label>
+      Carne
+      <input type="text" formControlName="carne" placeholder="1890-23-18958">
+    </label>
+    @if (hasError('carne', 'pattern')) {
+      <small>Usa el formato 1890-23-18958.</small>
+    }
+    @if (hasError('carne', 'required')) {
+      <small>El carne es obligatorio.</small>
+    }
+
+    <label>
+      Nombre completo
+      <input type="text" formControlName="estudiante" placeholder="Nombre completo">
+    </label>
+    @if (hasError('estudiante', 'required')) {
+      <small>El nombre es obligatorio.</small>
+    }
+
+    <label>
+      Correo
+      <input type="email" formControlName="correo" placeholder="estudiante@correo.com">
+    </label>
+    @if (hasError('correo', 'email')) {
+      <small>Ingresa un correo valido.</small>
+    }
+
+    <label>
+      Contrase&ntilde;a (PIN)
+      <input type="password" formControlName="password" placeholder="Solo numeros">
+    </label>
+    @if (hasError('password', 'pattern')) {
+      <small>El PIN debe contener solo numeros.</small>
+    }
+    @if (hasError('password', 'minlength')) {
+      <small>El PIN debe tener al menos 4 digitos.</small>
+    }
+
+    @if (errorMessage) {
+      <p class="message error">{{ errorMessage }}</p>
+    }
+    @if (successMessage) {
+      <p class="message success">{{ successMessage }}</p>
+    }
+
+    <button type="submit" [disabled]="registerForm.invalid || isSubmitting">
+      {{ isSubmitting ? 'Registrando...' : 'Registrarme' }}
+    </button>
+  </form>
+
+  <p class="switch">Ya tienes cuenta? <a routerLink="/login">Inicia sesion</a></p>
+</section>

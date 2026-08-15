@@ -1,0 +1,35 @@
+<section class="auth-panel">
+  <div>
+    <p class="eyebrow">Serie I</p>
+    <h1>Inicio de sesion</h1>
+    <p class="intro">Ingresa con tu carne o correo para activar las funciones dinamicas del catalogo.</p>
+  </div>
+
+  <form [formGroup]="loginForm" (ngSubmit)="submit()" novalidate>
+    <label>
+      Carne o correo
+      <input type="text" formControlName="usuario" placeholder="1890-23-18958 o correo">
+    </label>
+    @if (hasError('usuario', 'required')) {
+      <small>Ingresa tu carne o correo.</small>
+    }
+
+    <label>
+      Contrase&ntilde;a
+      <input type="password" formControlName="password" placeholder="Contrase&ntilde;a">
+    </label>
+    @if (hasError('password', 'required')) {
+      <small>La contrase&ntilde;a es obligatoria.</small>
+    }
+
+    @if (errorMessage) {
+      <p class="message error">{{ errorMessage }}</p>
+    }
+
+    <button type="submit" [disabled]="loginForm.invalid || isSubmitting">
+      {{ isSubmitting ? 'Validando...' : 'Ingresar' }}
+    </button>
+  </form>
+
+  <p class="switch">No tienes cuenta? <a routerLink="/registro">Registrate</a></p>
+</section>
